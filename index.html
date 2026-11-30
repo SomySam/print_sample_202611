@@ -250,6 +250,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ref3{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--surface)}
 .ref3 summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
 .ref3[open] summary{margin-bottom:6px}
+/* 3차: 책별 색 — 결핵 바이올렛, 감시 파랑(표지 강조색) */
+.bk-tb{--bk:#6A3FB5;--bk-soft:rgba(106,63,181,.07);--bk-line:rgba(106,63,181,.35)}
+.bk-gs{--bk:#3A6CB3;--bk-soft:rgba(58,108,179,.07);--bk-line:rgba(58,108,179,.35)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bk-tb{--bk:#B59AE8;--bk-soft:rgba(181,154,232,.08);--bk-line:rgba(181,154,232,.35)}:root:not([data-theme="light"]) .bk-gs{--bk:#8FB2E6;--bk-soft:rgba(143,178,230,.08);--bk-line:rgba(143,178,230,.35)}}
+:root[data-theme="dark"] .bk-tb{--bk:#B59AE8;--bk-soft:rgba(181,154,232,.08);--bk-line:rgba(181,154,232,.35)}:root[data-theme="dark"] .bk-gs{--bk:#8FB2E6;--bk-soft:rgba(143,178,230,.08);--bk-line:rgba(143,178,230,.35)}
+.split3 a.bk-tb,.split3 a.bk-gs{border-top:5px solid var(--bk);background:var(--bk-soft)}
+.split3 a.bk-tb strong,.split3 a.bk-gs strong{color:var(--bk)}
+.pf-step.book{background:var(--bk-soft);border:1px solid var(--bk-line);border-left:6px solid var(--bk);border-radius:12px;padding:4px clamp(14px,3vw,26px) 24px}
+.pf-step.book > h2{border-top:0;flex-wrap:wrap;align-items:center}
+.pf-step.book > h2 .n{background:var(--bk);color:#fff;font-size:14px;padding:3px 12px}
+.pf-step.book > h2 .st{font-family:var(--f-ui);font-size:12px}
+.pf-step.book > h2 .st.ok,.split3 a.bk-tb .st.ok,.split3 a.bk-gs .st.ok{background:var(--bk);border-color:var(--bk);color:#fff}
+.pf-step.book .file,.pf-step.book .chk,.pf-step.book .ref3{background:var(--surface)}
+.pf-step.book .chk input{accent-color:var(--bk)}
+.pf-step.book .sub3{color:var(--bk)}
+.msg3-t .mtag{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--bk);border-radius:4px;padding:0 8px;line-height:1.7}
 .msg3{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #D00000;border-radius:10px;padding:14px 18px}
 .msg3-h{display:flex;align-items:center;gap:10px}.msg3-h .d{font-size:12.5px;color:var(--muted)}.msg3-h .btn{margin-left:auto;padding:4px 12px;font-size:13px}
 .msg3-t{margin:10px 0 0;white-space:pre-wrap;font-size:14.5px;line-height:1.7;max-width:80ch}
@@ -1006,16 +1022,16 @@ function proof3Page() {
       <div class="pf-sum"><span>결핵 <b class="mono">108</b>쪽 조판본</span><span>결핵 확인 위치 <b class="mono">${PROOF3.tb.marks.length}</b>곳</span><span>감시 회신 대기 <b class="mono">${PROOF3.gs.ask.length}</b>건</span><span>기준 <span class="mono">${PROOF3.date}</span></span></div>
       <div class="msg3">
         <div class="msg3-h"><b>확인 요청 메시지</b><span class="d mono">${PROOF3.date}</span></div>
-        <p class="msg3-t">${esc(PROOF3.message)}</p>
+        <p class="msg3-t">${esc(PROOF3.message).replace("[결핵연보]", '<span class="mtag bk-tb">결핵연보</span>').replace("[감시연보]", '<span class="mtag bk-gs">감시연보</span>')}</p>
       </div>
       <div class="split3">
-        <a href="#pf3-tb"><span class="st ok">검토 요청</span><strong>결핵연보</strong><span>3차 회신 반영 조판본 PDF</span></a>
-        <a href="#pf3-gs"><span class="st">회신 대기</span><strong>감시연보</strong><span>이전 요청사항 ${PROOF3.gs.ask.length}건 · 조판 보류</span></a>
+        <a href="#pf3-tb" class="bk-tb"><span class="st ok">검토 요청</span><strong>결핵연보</strong><span>3차 회신 반영 조판본 PDF</span></a>
+        <a href="#pf3-gs" class="bk-gs"><span class="st">회신 대기</span><strong>감시연보</strong><span>이전 요청사항 ${PROOF3.gs.ask.length}건 · 조판 보류</span></a>
       </div>
     </section>
 
-    <section class="pf-step" id="pf3-tb">
-      <h2><span class="n">결핵</span>조판본 검토</h2>
+    <section class="pf-step book bk-tb" id="pf3-tb">
+      <h2><span class="n">결핵연보</span>조판본 검토 <span class="st ok">검토 요청</span></h2>
       <p class="lead">11월 30일 받은 3차 원고와 회신을 반영해 본문을 다시 조판했습니다. PDF를 내려받아 전체 쪽을 확인해 주세요.</p>
       <div class="files">${fileCards(PROOF3.tb.files)}</div>
       <h3 class="sub3">PDF의 빨간 번호 위치를 확인해 주세요</h3>
@@ -1024,8 +1040,8 @@ function proof3Page() {
       <ul class="decided">${decided}</ul>
     </section>
 
-    <section class="pf-step" id="pf3-gs">
-      <h2><span class="n">감시</span>이전 요청사항</h2>
+    <section class="pf-step book bk-gs" id="pf3-gs">
+      <h2><span class="n">감시연보</span>이전 요청사항 <span class="st">회신 대기 · 조판 보류</span></h2>
       <p class="lead">아래 항목의 회신을 받지 못해 감시연보 PDF 조판은 진행하지 않았습니다. 정해 주시면 표·그림·본문을 한 번에 맞춰 조판합니다. '먼저 결정' 2건은 다른 항목에도 영향을 줍니다. 판단 근거는 <a href="#proof2">교정교열 2차</a>에 자세히 있습니다.</p>
       <ol class="checks">${checks(PROOF3.gs.ask, "g")}</ol>
       <details class="ref3">
