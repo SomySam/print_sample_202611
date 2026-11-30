@@ -909,7 +909,7 @@ function proof2Page() {
 // ---- 최종원고 교정교열 3차: 결핵연보(3차 회신 반영 조판본 검토)와 감시연보(이전 요청사항 회신 대기)를 나눠 진행
 const PROOF3 = {
   date: "2026-11-30",
-  // 제공처에 보내는 확인 요청 메시지 — 화면 맨 위에 같은 글이 보이고, '복사' 버튼으로 그대로 복사됨
+  // 제공처에 보내는 확인 요청 메시지 — 화면 맨 위에 같은 글이 보임
   message: [
     "안녕하세요. 2025 대전광역시 결핵·감시연보 확인 요청드립니다.",
     "",
@@ -1008,7 +1008,7 @@ function proof3Page() {
       <p>결핵연보와 감시연보를 나누어 진행합니다. <b>결핵연보</b>는 3차 회신까지 반영한 본문 조판본을 내려받아 검토해 주세요. <b>감시연보</b>는 이전에 여쭌 항목의 회신을 아직 받지 못해 PDF 조판을 보류하고 있습니다.</p>
       <div class="pf-sum"><span>결핵 <b class="mono">108</b>쪽 조판본</span><span>결핵 확인 위치 <b class="mono">${PROOF3.tb.marks.length}</b>곳</span><span>감시 회신 대기 <b class="mono">${PROOF3.gs.ask.length}</b>건</span><span>기준 <span class="mono">${PROOF3.date}</span></span></div>
       <div class="msg3">
-        <div class="msg3-h"><b>확인 요청 메시지</b><span class="d mono">${PROOF3.date}</span><button type="button" class="btn" id="msg3-copy">복사</button></div>
+        <div class="msg3-h"><b>확인 요청 메시지</b><span class="d mono">${PROOF3.date}</span></div>
         <p class="msg3-t">${esc(PROOF3.message)}</p>
       </div>
       <div class="split3">
@@ -1046,12 +1046,6 @@ function proof3Page() {
     const li = cb.closest(".chk"), s = pf3Load();
     s[li.dataset.id] = cb.checked; pf3Save(s); li.classList.toggle("done", cb.checked);
   }));
-  document.getElementById("msg3-copy").addEventListener("click", async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(PROOF3.message); b.textContent = "복사됨 ✓"; }
-    catch (err) { const r = document.createRange(); r.selectNodeContents(app.querySelector(".msg3-t")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "선택됨 — Ctrl+C"; }
-    setTimeout(() => { b.textContent = "복사"; }, 2000);
-  });
   app.querySelectorAll('.split3 a, #pf3-top').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     const id = a.id === "pf3-top" ? null : a.getAttribute("href").slice(1);
