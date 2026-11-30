@@ -250,6 +250,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ref3{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--surface)}
 .ref3 summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
 .ref3[open] summary{margin-bottom:6px}
+.msg3{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid #D00000;border-radius:10px;padding:14px 18px}
+.msg3-h{display:flex;align-items:center;gap:10px}.msg3-h .d{font-size:12.5px;color:var(--muted)}.msg3-h .btn{margin-left:auto;padding:4px 12px;font-size:13px}
+.msg3-t{margin:10px 0 0;white-space:pre-wrap;font-size:14.5px;line-height:1.7;max-width:80ch}
 .badge-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#D00000;color:#fff;font-size:12.5px;font-weight:800;vertical-align:-4px;margin-right:8px;box-shadow:0 0 0 2px var(--surface)}
 .chk.mk .pg{display:inline-block;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:4px;padding:0 7px;margin-right:8px;color:var(--muted);vertical-align:1px}
 .chk.mk .ba{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 10px;margin-top:8px;font-size:13.5px}
@@ -906,6 +909,24 @@ function proof2Page() {
 // ---- 최종원고 교정교열 3차: 결핵연보(3차 회신 반영 조판본 검토)와 감시연보(이전 요청사항 회신 대기)를 나눠 진행
 const PROOF3 = {
   date: "2026-11-30",
+  // 제공처에 보내는 확인 요청 메시지 — 화면 맨 위에 같은 글이 보이고, '복사' 버튼으로 그대로 복사됨
+  message: [
+    "안녕하세요. 2025 대전광역시 결핵·감시연보 확인 요청드립니다.",
+    "",
+    "[결핵연보]",
+    "3차 회신을 반영한 본문 조판본(PDF)을 올렸습니다. PDF의 빨간 번호 위치를 확인해 주세요.",
+    "1. 20쪽 표 3 – 대전 신환자 표준화율 2016~2022년(표 12 값으로 변경)",
+    "2. 21쪽 그림 6 – 대전 꺾은선 2016~2022년(표 3과 같게 수정)",
+    "3. 98~105쪽 부록 서식 – 여백을 절반으로 줄여 크게 배치",
+    "4. 108쪽 판권 – 편집인 이름을 알려 주세요",
+    "",
+    "[감시연보]",
+    "이전에 여쭌 항목의 회신을 받지 못해 PDF 조판을 보류하고 있습니다. 확인 화면의 '감시연보 이전 요청사항' 12건을 확인해 주세요. 특히 결핵 기준(신환자/결핵 환자) 통일과 표 3 합계의 결핵 포함 여부를 먼저 정해 주시면 나머지를 맞춰 조판하겠습니다.",
+    "",
+    "확인 화면: https://somysam.github.io/print_sample_202611/#proof3",
+    "",
+    "언제까지 회신 주실 수 있을지 알려 주시면 일정을 맞추겠습니다. 감사합니다."
+  ].join("\n"),
   tb: {
     files: [
       { href: "files/r3_tb_book.pdf", name: "2025 결핵연보_본문조판_1130_검토표시.pdf", ext: "PDF", desc: "3차 회신까지 반영한 결핵연보 본문 조판본(108쪽). 확인할 곳에 빨간 번호 뱃지가 있습니다(인쇄본에는 없음)." },
@@ -986,6 +1007,10 @@ function proof3Page() {
       <h1>최종원고 교정교열 3차</h1>
       <p>결핵연보와 감시연보를 나누어 진행합니다. <b>결핵연보</b>는 3차 회신까지 반영한 본문 조판본을 내려받아 검토해 주세요. <b>감시연보</b>는 이전에 여쭌 항목의 회신을 아직 받지 못해 PDF 조판을 보류하고 있습니다.</p>
       <div class="pf-sum"><span>결핵 <b class="mono">108</b>쪽 조판본</span><span>결핵 확인 위치 <b class="mono">${PROOF3.tb.marks.length}</b>곳</span><span>감시 회신 대기 <b class="mono">${PROOF3.gs.ask.length}</b>건</span><span>기준 <span class="mono">${PROOF3.date}</span></span></div>
+      <div class="msg3">
+        <div class="msg3-h"><b>확인 요청 메시지</b><span class="d mono">${PROOF3.date}</span><button type="button" class="btn" id="msg3-copy">복사</button></div>
+        <p class="msg3-t">${esc(PROOF3.message)}</p>
+      </div>
       <div class="split3">
         <a href="#pf3-tb"><span class="st ok">검토 요청</span><strong>결핵연보</strong><span>3차 회신 반영 조판본 PDF</span></a>
         <a href="#pf3-gs"><span class="st">회신 대기</span><strong>감시연보</strong><span>이전 요청사항 ${PROOF3.gs.ask.length}건 · 조판 보류</span></a>
@@ -1021,6 +1046,12 @@ function proof3Page() {
     const li = cb.closest(".chk"), s = pf3Load();
     s[li.dataset.id] = cb.checked; pf3Save(s); li.classList.toggle("done", cb.checked);
   }));
+  document.getElementById("msg3-copy").addEventListener("click", async e => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(PROOF3.message); b.textContent = "복사됨 ✓"; }
+    catch (err) { const r = document.createRange(); r.selectNodeContents(app.querySelector(".msg3-t")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "선택됨 — Ctrl+C"; }
+    setTimeout(() => { b.textContent = "복사"; }, 2000);
+  });
   app.querySelectorAll('.split3 a, #pf3-top').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     const id = a.id === "pf3-top" ? null : a.getAttribute("href").slice(1);
@@ -1030,6 +1061,7 @@ function proof3Page() {
 }
 
 function route() {
+  if (!location.hash) history.replaceState(null, "", "#proof3");   // 기본 경로 = 교정교열 3차
   const h = location.hash.replace(/^#/, "");
   const m = h.match(/^plan-([123])(?:-\d+)?$/);   // 예전 상세 주소(#plan-2-5)도 시안 페이지로
   // 주소만으로 들어오면(해시 없음) 가장 최근 교정교열(3차) 화면을 먼저 보여 줌 — 홈은 #home
