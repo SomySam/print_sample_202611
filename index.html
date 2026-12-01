@@ -250,6 +250,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ref3{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--surface)}
 .ref3 summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
 .ref3[open] summary{margin-bottom:6px}
+.chk.mk .q3{margin:8px 0 0;padding:6px 10px;border-left:3px solid #D00000;background:var(--surface);font-weight:700;font-size:14px}
 /* 3차: 책별 색 — 결핵 바이올렛, 감시 파랑(표지 강조색) */
 .bk-tb{--bk:#6A3FB5;--bk-soft:rgba(106,63,181,.07);--bk-line:rgba(106,63,181,.35)}
 .bk-gs{--bk:#3A6CB3;--bk-soft:rgba(58,108,179,.07);--bk-line:rgba(58,108,179,.35)}
@@ -393,7 +394,7 @@ function setTabs(k) {
 
 // 전체 진행 상황 — 단계가 바뀌면 이 목록의 state만 고친다. done 완료 · now 진행 중 · wait 회신 대기 · todo 예정
 const PROGRESS = {
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   steps: [
     { state: "done", title: "기존 자료·원고 분석", date: "11.14", note: "2023·2024 연보, 결핵연보 원고 검토" },
     { state: "done", title: "1차 시안 (1·2·3안)", date: "11.14–15", note: "표지·내지 디자인 시스템 3가지 방향" },
@@ -406,9 +407,8 @@ const PROGRESS = {
     { state: "done", title: "제공처 확인 → 2차 최종원고 회신", date: "11.24", note: "결핵연보 2차 최종원고·확인 요청 회신, 감시연보 한글 원고·표 수령" },
     { state: "done", title: "2차 최종원고 데이터 파악", date: "11.25", note: "오탈자 64건 수정, 데이터 69곳 수정본, 확인 요청 11건" },
     { state: "done", title: "결핵연보 3차 최종원고 회신", date: "11.30", note: "표 3 연령표준화율 회신 반영(그림 6 자료도 맞춤)" },
-    { state: "now", title: "결핵연보 본문 조판·검토", date: "11.30", note: "조판본 PDF 108쪽 — '최종원고 교정교열 3차'에서 내려받아 검토" },
-    { state: "wait", title: "감시연보 판단 회신", date: "", note: "'최종원고 교정교열 3차' 감시연보 이전 요청사항 12건" },
-    { state: "todo", title: "감시연보 본문 조판", date: "예정", note: "회신 받은 뒤 확정 디자인으로 조판" },
+    { state: "done", title: "결핵·감시연보 피드백 반영", date: "12.01", note: "글꼴·글자 크기·색, 발간사, 판권, 그림 21·23" },
+    { state: "now", title: "전체 조판본 검토(표지~판권)", date: "12.01", note: "결핵 110쪽·감시 166쪽 — '최종원고 교정교열 3차' 빨간 번호 질문 결핵 8건·감시 12건" },
     { state: "todo", title: "교정 (1차·2차)", date: "예정", note: "제공처 교정 반영" },
     { state: "todo", title: "인쇄용 PDF 납품", date: "예정", note: "PDF/X-1a:2001, CMYK" }
   ]
@@ -922,57 +922,105 @@ function proof2Page() {
   window.scrollTo(0, 0);
 }
 
-// ---- 최종원고 교정교열 3차: 결핵연보(3차 회신 반영 조판본 검토)와 감시연보(이전 요청사항 회신 대기)를 나눠 진행
+// ---- 최종원고 교정교열 3차: 결핵·감시 전체 조판본(표지~판권) 검토. PDF 빨간 번호 = 아래 질문 번호
 const PROOF3 = {
-  date: "2026-11-30",
+  date: "2026-12-01",
   // 제공처에 보내는 확인 요청 메시지 — 화면 맨 위에 같은 글이 보임
   message: [
     "안녕하세요. 2025 대전광역시 결핵·감시연보 확인 요청드립니다.",
     "",
+    "12월 1일 보내주신 피드백(글꼴·글자 크기·색, 발간사, 판권, 그림 21·23 등)을 반영해 두 책을 앞표지부터 뒤표지까지 전체 조판했습니다. 각 PDF의 빨간 번호 위치를 보시고, 번호마다 적힌 처리 방식대로 진행해도 될지 알려 주세요.",
+    "",
     "[결핵연보]",
-    "3차 회신을 반영한 본문 조판본(PDF)을 올렸습니다. PDF의 빨간 번호 위치를 확인해 주세요.",
-    "1. 20쪽 표 3 – 대전 신환자 표준화율 2016~2022년(표 12 값으로 변경)",
-    "2. 21쪽 그림 6 – 대전 꺾은선 2016~2022년(표 3과 같게 수정)",
-    "3. 108쪽 판권 – 편집인 이름을 알려 주세요",
+    "PDF 빨간 번호 1~8 (110쪽)",
     "",
     "[감시연보]",
-    "이전에 여쭌 항목의 회신을 받지 못해 PDF 조판을 보류하고 있습니다. 확인 화면의 '감시연보 이전 요청사항' 12건을 확인해 주세요. 특히 결핵 기준(신환자/결핵 환자) 통일과 표 3 합계의 결핵 포함 여부를 먼저 정해 주시면 나머지를 맞춰 조판하겠습니다.",
+    "PDF 빨간 번호 1~12 (166쪽). 1·2번(결핵 기준, 표 3 합계)은 다른 표에도 영향을 주어 먼저 정해 주시면 좋겠습니다.",
     "",
     "확인 화면: https://somysam.github.io/print_sample_202611/#proof3",
     "",
     "언제까지 회신 주실 수 있을지 알려 주시면 일정을 맞추겠습니다. 감사합니다."
   ].join("\n"),
   tb: {
+    pages: 110,
     files: [
-      { href: "files/r3_tb_book.pdf", name: "2025 결핵연보_본문조판_1130_검토표시.pdf", ext: "PDF", desc: "3차 회신까지 반영한 결핵연보 본문 조판본(108쪽). 확인할 곳에 빨간 번호 뱃지가 있습니다(인쇄본에는 없음)." },
-      { href: "files/r3_tb_tables.xlsx", name: "2025 결핵연보 표 그래프_3차 최종원고_수정본1130.xlsx", ext: "XLSX", desc: "보내 주신 3차 원고에 그림 6 자료를 표 3과 같게 맞춘 것(고친 칸 빨간 굵은 글씨)" }
+      { href: "files/r3_tb_book.pdf", name: "2025 결핵연보_전체조판_1201_검토표시.pdf", ext: "PDF", desc: "앞표지부터 뒤표지까지 전체 110쪽. 확인할 곳에 빨간 번호가 있습니다(인쇄본에는 없음)." },
+      { href: "files/r3_tb_tables.xlsx", name: "2025 결핵연보 표 그래프_3차 최종원고(그림23 수정)_수정본1201.xlsx", ext: "XLSX", desc: "보내 주신 그림 23 수정 파일에 그림 6 자료를 표 3과 같게 다시 맞춘 것(고친 칸 빨간 굵은 글씨)" }
     ],
-    // PDF 뱃지 번호와 같은 순서(04_본문조판/_src/review_marks.py MARKS)
+    // PDF 뱃지 번호와 같은 순서(04_본문조판/_src/review_marks.py MARKS["tb"]) · 쪽 = 책에 찍힌 쪽 번호
     marks: [
-      { w: "20쪽 표 3", t: "대전 신환자 표준화율 2016~2022년",
-        d: "회신대로 표 12 값으로 바꿨습니다.", before: "35.2 · 34.5 · 28.7 · 24.4 · 18.2 · 17.7 · 15.2", after: "38.1 · 37.5 · 31.5 · 26.8 · 20.3 · 19.7 · 17.0" },
-      { w: "21쪽 그림 6", t: "대전 꺾은선 2016~2022년",
-        d: "표 3과 같은 값으로 다시 그렸습니다. 3차 원고의 그림 6 자료(엑셀 C29:C35)에 이전 값이 남아 있어 함께 고쳤습니다(엑셀에 빨간 굵은 글씨)." },
-      { w: "108쪽 판권", t: "편집인 빈칸", reply: true,
-        d: "편집인 칸이 비어 있습니다. 넣을 이름을 알려 주세요." }
+      { w: "23쪽 그림 6", t: "대전 연령표준화 신환자율 2016~2022",
+        d: "새로 보내 주신 엑셀에서 그림 6 자료가 표 3의 이전 값(35.2…15.2)으로 되돌아가 있어, 표 3과 같은 값으로 다시 맞췄습니다.",
+        before: "35.2 · 34.5 · 28.7 · 24.4 · 18.2 · 17.7 · 15.2", after: "38.1 · 37.5 · 31.5 · 26.8 · 20.3 · 19.7 · 17.0",
+        q: "그림 6을 표 3과 같은 값으로 진행하는 것으로 할까요?" },
+      { w: "2~3쪽 발간사", t: "발간사 위치와 모양",
+        d: "속표지 다음 2~3쪽 펼침면에 넣었습니다(왼쪽 보라 제목 쪽, 오른쪽 본문과 서명). 예) 한 쪽에만 넣는 방식도 가능합니다.",
+        q: "지금처럼 2~3쪽 펼침면으로 진행하는 것으로 할까요?" },
+      { w: "108쪽 판권", t: "판권 항목",
+        d: "보내 주신 8개 항목(인쇄~홈페이지)과 우편번호 35015를 넣었습니다. 예시 이미지의 '감수기관 질병관리청 결핵정책과'와 이전 초안의 '발행인 김연숙'은 넣지 않았습니다.",
+        q: "감수기관·발행인 없이 지금 항목으로 진행하는 것으로 할까요?" },
+      { w: "22쪽 표 3 단위", t: "'명/10만 명' 띄어쓰기 범위",
+        d: "요약에서 요청하신 띄어쓰기를 표·그림 단위 표기 전체에도 똑같이 적용했습니다. 예) 단위: 명(명/10만명) → 명(명/10만 명)",
+        q: "책 전체 단위 표기를 '명/10만 명'으로 진행하는 것으로 할까요?" },
+      { w: "4쪽 요약", t: "동그라미 표시한 값",
+        d: "수정사항 PDF에서 동그라미 치신 17,070명·13,713명(전국)과 151.9명(대전 80세 이상)은 따로 요청이 없어 값을 그대로 두었습니다.",
+        q: "세 값 모두 지금 그대로 진행하는 것으로 할까요?" },
+      { w: "14쪽 산출식", t: "산출식 모양",
+        d: "두 산출식을 각 정의 문장 바로 아래 옅은 보라 상자 안에 굵은 글씨로 넣었습니다. 예) 보내 주신 모양대로 '- 결핵 (신)환자율 = …' 본문 줄로도 바꿀 수 있습니다.",
+        q: "지금처럼 상자 모양으로 진행하는 것으로 할까요?" },
+      { w: "11쪽 3장", t: "들여쓰기 적용 범위",
+        d: "2장에 요청하신 단계별 들여쓰기(가. → ▪ → -)를 3·4장의 가.·1) 소제목과 하위 항목에도 똑같이 적용해 책 안에서 맞췄습니다.",
+        q: "3·4장도 같은 들여쓰기로 진행하는 것으로 할까요?" },
+      { w: "66쪽 그림 21", t: "백분율 합이 100이 아닌 막대",
+        d: "2025년 전국은 0.6 + 92.1 + 6.0 + 1.4 = 100.1이라 그래프가 100으로 다시 나누며 92.0이 됐습니다. 막대 높이는 100에 맞추고 숫자는 표와 같은 원자료 값(92.1)을 쓰게 바꿨고, 다른 백분율 쌓기 그림도 같은 방식입니다.",
+        q: "숫자는 표 값 그대로 표시하는 방식으로 진행하는 것으로 할까요?" }
     ],
-    decided: [["자치구 지도 색(그림 13·14)", "현재 상태(값이 가장 큰 구만 포인트색)로 확정 · 11.30"],
-              ["10·11쪽 작성개요 소제목 위치", "표와 같은 쪽으로 옮긴 현재 상태로 승인 · 11.30"]]
+    decided: [["글꼴·글자색·글자 크기", "본문 고딕(표와 같은 글꼴), 검정, 크게 — 두 책 모두 적용 확정 · 12.01"],
+              ["판권 우편번호·홈페이지", "예시처럼 우편번호 35015, 홈페이지 http://djcidc.or.kr/ 확정 · 12.01"],
+              ["자치구 지도 색(그림 13·14)", "현재 상태(값이 가장 큰 구만 포인트색)로 확정 · 11.30"]]
   },
   gs: {
-    ask: [
-      { t: "결핵 기준(신환자/결핵 환자) 통일", d: "연도·표마다 기준이 섞여 있습니다. 어느 쪽으로 맞출지 정해 주세요.", top: true },
-      { t: "표 3 합계의 결핵 포함 여부", d: "연도마다 다릅니다. 24쪽 본문의 전년 수치와 그림 2도 같은 기준으로 맞춥니다.", top: true },
-      { t: "표 10·52 합계와 연령별 합 차이", d: "연령 미상 건이면 '연령 미상' 열이나 주석으로 표시할지 알려 주세요(예: 수두 30,240 / 30,248)." },
-      { t: "표 51 월별 합과 연간 신고 수 차이", d: "백일해, E형간염, 파상풍, 발진열 — 원자료 확인이 필요합니다." },
-      { t: "표 52·53 합과 연간 신고 수 차이", d: "연령 미상 포함 여부와 표 53 장티푸스 2021년 성별 값을 확인해 주세요." },
-      { t: "표 50 2023년 대전 발생률", d: "새 인구(1,444,200명)로 다시 계산할지 알려 주세요." },
-      { t: "빈칸·표기", d: "표 54 2023년 E형간염 전국 국외 칸, 표 33 엠폭스 서구 2021~2023년 칸, 표 51 엠폭스 12월 대전 칸('-')." },
-      { t: "표 20·51 니파바이러스감염증 급 구분", d: "조판본에서는 제1급으로 옮겨 두었습니다. 맞는지 확인해 주세요." },
-      { t: "그림 50·51·58·59·62·63 제목", d: "대전 그림이면 제목에 '대전광역시'를 붙이겠습니다." },
-      { t: "발생률 산출식 표기(I-2 나. 2)", d: "'(해당연도 신고수 ÷ 해당연도 주민등록 연앙인구수) × 100,000'으로 적었습니다. 수식 모양을 원하시면 알려 주세요." },
-      { t: "다이아몬드 모델 판정 기준(그림 3, 64~68)", d: "2025년 자료로 새로 그렸고 결과는 본문 문장과 같습니다. 판정 기준이 맞는지 확인해 주세요." },
-      { t: "발간사·판권", d: "발간사 최종 문구와 날짜, 판권 편집인을 알려 주세요." }
+    pages: 166,
+    files: [
+      { href: "files/r3_gs_book.pdf", name: "2025 감시연보_전체조판_1201_검토표시.pdf", ext: "PDF", desc: "앞표지부터 뒤표지까지 전체 166쪽. 데이터는 11.25 수정본 그대로이고, 확인할 곳에 빨간 번호가 있습니다." }
+    ],
+    marks: [
+      { w: "29쪽 표 7", t: "결핵 기준(신환자/결핵 환자) 통일", top: true,
+        d: "주석은 '결핵은 신환자 기준'인데 2025년만 결핵 환자 수(17,070 / 대전 384)입니다. 예) 2025년을 신환자(13,713 / 293)로 바꾸고 순위·합계·본문도 신환자로 맞춤(2025년 월·연령·성·자치구 자료를 신환자로 다시 받아야 함).",
+        q: "결핵은 전 연도 '신환자' 기준으로 통일해 진행하는 것으로 할까요?" },
+      { w: "24쪽 표 3", t: "표 3 합계의 결핵 포함 여부", top: true,
+        d: "2025년 합계(전국 138,709 / 대전 3,186)만 결핵이 포함되고 2021~2024년은 빠져 있습니다. 예) 2025년도 결핵을 뺀 값으로 맞추고, 24쪽 본문 수치와 그림 2도 같은 기준으로 고침(시·도별 결핵 수 필요).",
+        q: "표 3 합계는 전 연도 '결핵 제외'로 통일해 진행하는 것으로 할까요?" },
+      { w: "68쪽 표 10", t: "합계와 연령별 합 차이",
+        d: "일부 감염병은 합계와 연령별 합이 다릅니다(예: 수두 합계 30,240, 다른 표 30,248). 연령 미상 건으로 보입니다.",
+        q: "표 아래에 '※ 합계에는 연령 미상 ○건 포함' 주석을 넣는 것으로 진행할까요?" },
+      { w: "135쪽 표 51", t: "월별 합과 연간 신고 수 차이",
+        d: "백일해 2021 월별 합 24 / 연간 21, E형간염 2022 502 / 528, 파상풍 2024 1 / 29, 발진열 2024 49 / 60.",
+        q: "원자료로 확인한 월별 값을 보내 주시면 바꾸고, 그전까지는 지금 값으로 진행하는 것으로 할까요?" },
+      { w: "143·149쪽 표 52·53", t: "연령·성별 합과 연간 신고 수 차이",
+        d: "예: 2024 수두 연령 합 31,845 / 연간 31,892. 표 53 장티푸스 2021년 성별 값도 연간과 다릅니다.",
+        q: "3번과 같이 '연령 미상' 주석으로 처리하고, 장티푸스 2021 성별 값은 보내 주시는 값으로 고치는 것으로 할까요?" },
+      { w: "129쪽 표 50", t: "2023년 대전 발생률 기준 인구",
+        d: "표 3의 2023년 대전 인구가 1,444,200명으로 바뀌었는데 표 50 일부는 이전 인구로 계산돼 있습니다. 예) 수두 46.6 → 46.5, 유행성이하선염 13.5 → 13.4",
+        q: "2023년 대전 발생률을 새 인구로 다시 계산해 진행하는 것으로 할까요?" },
+      { w: "152·101쪽 표 54·33", t: "빈칸 표기",
+        d: "표 54 2023년 E형간염 전국 국외 칸, 표 33 엠폭스 서구 2021~2023년 칸, 표 51 엠폭스 12월 대전 칸이 비어 있거나 '-'입니다. 예) 신고가 없으면 '0', 집계 전이면 '-'",
+        q: "'신고 없음 = 0, 집계 전·해당 없음 = -'로 통일해 진행하는 것으로 할까요?" },
+      { w: "81·133쪽 표 20·51", t: "니파바이러스감염증 급 구분",
+        d: "원고에서 제2급 구역에 있던 니파바이러스감염증을 법정 분류에 맞춰 제1급 구역으로 옮겼습니다.",
+        q: "니파바이러스감염증을 제1급으로 진행하는 것으로 할까요?" },
+      { w: "57·61·63쪽 그림 50·51·58·59·62·63", t: "그림 제목의 '대전광역시'",
+        d: "말라리아·신증후군출혈열·SFTS의 연령별·월별 그림 제목에만 '대전광역시'가 없습니다. 예) 말라리아 연령별 신고현황 2025 → 대전광역시 말라리아 연령별 신고현황 2025",
+        q: "6개 그림 제목 앞에 '대전광역시'를 붙여 진행하는 것으로 할까요?" },
+      { w: "12쪽 I-2 나. 2)", t: "발생률 산출식 표기",
+        d: "'인구 10만 명당 발생률 = (해당연도 신고수 ÷ 해당연도 주민등록 연앙인구수) × 100,000'을 본문 한 줄로 넣었습니다. 예) 결핵연보처럼 옅은 상자 안에 넣을 수도 있습니다.",
+        q: "지금처럼 본문 한 줄로 진행하는 것으로 할까요?" },
+      { w: "27·73쪽 그림 3·64~68", t: "다이아몬드 모델 판정 기준",
+        d: "2025년 발생률을 전년·전국(자치구는 대전)과 단순 비교해 높음/낮음 칸을 정해 새로 그렸고, 결과는 본문 문장과 같습니다.",
+        q: "이 판정 기준으로 진행하는 것으로 할까요?" },
+      { w: "3쪽 발간사", t: "발간사 날짜와 문구",
+        d: "발간사 날짜가 '2026. 11.'이고 판권 발행일은 2026년 12월입니다. 문구는 원고 그대로입니다.",
+        q: "발간사 날짜를 '2026. 12.'로 고치고 지금 문구를 최종으로 진행하는 것으로 할까요?" }
     ]
   },
   // 참고: 2차 회신을 기다리는 동안 미리 고친 기록(11.25)
@@ -989,28 +1037,24 @@ const PROOF3 = {
     ]
   }
 };
-const PF3_KEY = "proof3-check-20261130";
+const PF3_KEY = "proof3-check-20261201";
 function pf3Load() { try { return JSON.parse(localStorage.getItem(PF3_KEY) || "{}"); } catch (e) { return {}; } }
 function pf3Save(s) { try { localStorage.setItem(PF3_KEY, JSON.stringify(s)); } catch (e) {} }
 
 function proof3Page() {
-  document.title = "최종원고 교정교열 3차 · 결핵 조판본 검토 / 감시 이전 요청사항";
+  document.title = "최종원고 교정교열 3차 · 결핵·감시 전체 조판본 검토";
   setTabs("proof3");
   const st = pf3Load();
   const fileCards = list => list.map(f => `
     <a class="file" href="${f.href}" download="${esc(f.name)}">
       <span class="ext">${f.ext}</span><strong>${esc(f.name)}</strong><span class="d">${esc(f.desc)}</span>
       <span class="dl">내려받기 ↓</span></a>`).join("");
-  const checks = (list, pre) => list.map((o, i) => `
-      <li class="chk${st[pre + i] ? " done" : ""}" data-id="${pre}${i}">
+  const marks = (list, pre) => list.map((o, i) => `
+      <li class="chk mk${st[pre + i] ? " done" : ""}" data-id="${pre}${i}">
         <input type="checkbox" id="c3-${pre}${i}" ${st[pre + i] ? "checked" : ""} aria-label="확인 완료">
-        <label for="c3-${pre}${i}"><h3><span class="k mono">${pre === "g" ? "감시" : "결핵"}-${i + 1}</span>${esc(o.t)}${o.top ? '<span class="tag top">먼저 결정</span>' : ""}</h3><p>${esc(o.d)}</p></label>
-      </li>`).join("");
-  const marks = PROOF3.tb.marks.map((o, i) => `
-      <li class="chk mk${st["m" + i] ? " done" : ""}" data-id="m${i}">
-        <input type="checkbox" id="c3-m${i}" ${st["m" + i] ? "checked" : ""} aria-label="확인 완료">
-        <label for="c3-m${i}"><h3><span class="badge-n mono">${i + 1}</span><span class="pg">${esc(o.w)}</span>${esc(o.t)}${o.reply ? '<span class="tag top">회신 필요</span>' : ""}</h3>
-          <p>${esc(o.d)}</p>${o.before ? `<dl class="ba"><dt>이전</dt><dd class="old mono">${esc(o.before)}</dd><dt>반영</dt><dd class="mono"><b>${esc(o.after)}</b></dd></dl>` : ""}</label>
+        <label for="c3-${pre}${i}"><h3><span class="badge-n mono">${i + 1}</span><span class="pg">${esc(o.w)}</span>${esc(o.t)}${o.top ? '<span class="tag top">먼저 결정</span>' : ""}</h3>
+          <p>${esc(o.d)}</p>${o.before ? `<dl class="ba"><dt>이전</dt><dd class="old mono">${esc(o.before)}</dd><dt>반영</dt><dd class="mono"><b>${esc(o.after)}</b></dd></dl>` : ""}
+          <p class="q3">${esc(o.q)}</p></label>
       </li>`).join("");
   const decided = PROOF3.tb.decided.map(([t, d]) => `<li><span class="st ok">결정</span> <b>${esc(t)}</b> <span>${esc(d)}</span></li>`).join("");
   const refText = PROOF3.ref.text.map(o => `<li><h3>${esc(o.t)}</h3><p class="why">${esc(o.d)}</p></li>`).join("");
@@ -1018,32 +1062,34 @@ function proof3Page() {
     <section class="plan-head">
       <div class="eyebrow">Final manuscript · Round 3</div>
       <h1>최종원고 교정교열 3차</h1>
-      <p>결핵연보와 감시연보를 나누어 진행합니다. <b>결핵연보</b>는 3차 회신까지 반영한 본문 조판본을 내려받아 검토해 주세요. <b>감시연보</b>는 이전에 여쭌 항목의 회신을 아직 받지 못해 PDF 조판을 보류하고 있습니다.</p>
-      <div class="pf-sum"><span>결핵 <b class="mono">108</b>쪽 조판본</span><span>결핵 확인 위치 <b class="mono">${PROOF3.tb.marks.length}</b>곳</span><span>감시 회신 대기 <b class="mono">${PROOF3.gs.ask.length}</b>건</span><span>기준 <span class="mono">${PROOF3.date}</span></span></div>
+      <p>12월 1일 피드백을 반영해 <b>결핵연보</b>와 <b>감시연보</b>를 앞표지부터 뒤표지까지 전체 조판했습니다. PDF를 내려받아 빨간 번호 위치를 보시고, 번호마다 적힌 처리 방식대로 진행해도 될지 알려 주세요.</p>
+      <div class="pf-sum"><span>결핵 <b class="mono">${PROOF3.tb.pages}</b>쪽 · 확인 <b class="mono">${PROOF3.tb.marks.length}</b>곳</span><span>감시 <b class="mono">${PROOF3.gs.pages}</b>쪽 · 확인 <b class="mono">${PROOF3.gs.marks.length}</b>곳</span><span>기준 <span class="mono">${PROOF3.date}</span></span></div>
       <div class="msg3">
         <div class="msg3-h"><b>확인 요청 메시지</b><span class="d mono">${PROOF3.date}</span></div>
         <p class="msg3-t">${esc(PROOF3.message).replace("[결핵연보]", '<span class="mtag bk-tb">결핵연보</span>').replace("[감시연보]", '<span class="mtag bk-gs">감시연보</span>')}</p>
       </div>
       <div class="split3">
-        <a href="#pf3-tb" class="bk-tb"><span class="st ok">검토 요청</span><strong>결핵연보</strong><span>3차 회신 반영 조판본 PDF</span></a>
-        <a href="#pf3-gs" class="bk-gs"><span class="st">회신 대기</span><strong>감시연보</strong><span>이전 요청사항 ${PROOF3.gs.ask.length}건 · 조판 보류</span></a>
+        <a href="#pf3-tb" class="bk-tb"><span class="st ok">검토 요청</span><strong>결핵연보</strong><span>전체 조판본 ${PROOF3.tb.pages}쪽 · 질문 ${PROOF3.tb.marks.length}건</span></a>
+        <a href="#pf3-gs" class="bk-gs"><span class="st ok">검토 요청</span><strong>감시연보</strong><span>전체 조판본 ${PROOF3.gs.pages}쪽 · 질문 ${PROOF3.gs.marks.length}건</span></a>
       </div>
     </section>
 
     <section class="pf-step book bk-tb" id="pf3-tb">
-      <h2><span class="n">결핵연보</span>조판본 검토 <span class="st ok">검토 요청</span></h2>
-      <p class="lead">11월 30일 받은 3차 원고와 회신을 반영해 본문을 다시 조판했습니다. PDF를 내려받아 전체 쪽을 확인해 주세요.</p>
+      <h2><span class="n">결핵연보</span>전체 조판본 검토 <span class="st ok">검토 요청</span></h2>
+      <p class="lead">12월 1일 피드백과 발간사·판권, 그림 23 수정 파일을 반영했습니다. 본문 쪽 번호는 발간사가 들어가 2쪽씩 밀렸습니다.</p>
       <div class="files">${fileCards(PROOF3.tb.files)}</div>
-      <h3 class="sub3">PDF의 빨간 번호 위치를 확인해 주세요</h3>
-      <p class="lead">PDF를 열면 확인할 곳에 <span class="badge-n mono">1</span> 같은 빨간 번호가 있습니다. 번호마다 확인할 내용은 아래와 같습니다.</p>
-      <ol class="checks">${marks}</ol>
+      <h3 class="sub3">PDF의 빨간 번호마다 진행 방식을 알려 주세요</h3>
+      <p class="lead">PDF를 열면 확인할 곳에 <span class="badge-n mono">1</span> 같은 빨간 번호가 있습니다.</p>
+      <ol class="checks">${marks(PROOF3.tb.marks, "t")}</ol>
       <ul class="decided">${decided}</ul>
     </section>
 
     <section class="pf-step book bk-gs" id="pf3-gs">
-      <h2><span class="n">감시연보</span>이전 요청사항 <span class="st">회신 대기 · 조판 보류</span></h2>
-      <p class="lead">아래 항목의 회신을 받지 못해 감시연보 PDF 조판은 진행하지 않았습니다. 정해 주시면 표·그림·본문을 한 번에 맞춰 조판합니다. '먼저 결정' 2건은 다른 항목에도 영향을 줍니다. 판단 근거는 <a href="#proof2">교정교열 2차</a>에 자세히 있습니다.</p>
-      <ol class="checks">${checks(PROOF3.gs.ask, "g")}</ol>
+      <h2><span class="n">감시연보</span>전체 조판본 검토 <span class="st ok">검토 요청</span></h2>
+      <p class="lead">결핵연보와 같은 기준(고딕 본문·검정·글자 크기·목차 간격·판권)으로 전체를 조판했습니다. 데이터는 이전에 여쭌 항목의 회신 전이라 11.25 수정본 그대로입니다. '먼저 결정' 2건은 다른 표에도 영향을 줍니다. 판단 근거는 <a href="#proof2">교정교열 2차</a>에 자세히 있습니다.</p>
+      <div class="files">${fileCards(PROOF3.gs.files)}</div>
+      <h3 class="sub3">PDF의 빨간 번호마다 진행 방식을 알려 주세요</h3>
+      <ol class="checks">${marks(PROOF3.gs.marks, "g")}</ol>
       <details class="ref3">
         <summary>참고 · 2차 회신을 기다리며 미리 고친 기록(11.25)</summary>
         <div class="files">${fileCards(PROOF3.ref.files)}</div>
