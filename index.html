@@ -37,7 +37,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .top .wrap{padding-block:12px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
 .brand{font-weight:700;text-decoration:none;font-size:15px}
 .tabs{display:flex;gap:4px}
-.tabs a{text-decoration:none;font-size:14px;color:var(--muted);padding:5px 10px;border-radius:6px}
+.tabs a{text-decoration:none;font-size:14px;font-weight:400;color:var(--muted);padding:5px 10px;border-radius:6px}
 .tabs a:hover{color:var(--fg)}
 .tabs a[aria-current="page"]{color:var(--fg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .top .spacer{flex:1}
@@ -168,7 +168,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{white-space:nowrap}
-.tabs a[data-plan="proof"]{color:var(--fg);font-weight:700}
 
 /* 최종원고 교정교열 */
 .pf-sum{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
@@ -214,7 +213,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .chk .points{margin:6px 0 0}
 .kakao{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:700}
 /* 최종원고 교정교열 2차 */
-.tabs a[data-plan="proof2"]{color:var(--fg);font-weight:700}
 .chk .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px;border:1px solid var(--line);color:var(--muted)}
 .chk .tag.top{background:#D00000;border-color:#D00000;color:#fff}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:10px}
@@ -224,7 +222,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fixed{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .fixed li span{color:var(--muted)}
 /* 최종원고 교정교열 3차 */
-.tabs a[data-plan="proof3"]{color:var(--fg);font-weight:700}
+.tabs a[data-plan="proof4"]{color:var(--fg);font-weight:700}
 .chg{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .chg li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .chg h3{font-size:15px;line-height:1.45}
@@ -290,6 +288,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#proof" data-plan="proof">최종원고 교정교열</a>
       <a href="#proof2" data-plan="proof2">최종원고 교정교열 2차</a>
       <a href="#proof3" data-plan="proof3">최종원고 교정교열 3차</a>
+      <a href="#proof4" data-plan="proof4">최종원고 교정교열 4차</a>
     </nav>
   </div>
 </header>
@@ -394,7 +393,7 @@ function setTabs(k) {
 
 // 전체 진행 상황 — 단계가 바뀌면 이 목록의 state만 고친다. done 완료 · now 진행 중 · wait 회신 대기 · todo 예정
 const PROGRESS = {
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   steps: [
     { state: "done", title: "기존 자료·원고 분석", date: "11.14", note: "2023·2024 연보, 결핵연보 원고 검토" },
     { state: "done", title: "1차 시안 (1·2·3안)", date: "11.14–15", note: "표지·내지 디자인 시스템 3가지 방향" },
@@ -409,7 +408,8 @@ const PROGRESS = {
     { state: "done", title: "결핵연보 3차 최종원고 회신", date: "11.30", note: "표 3 연령표준화율 회신 반영(그림 6 자료도 맞춤)" },
     { state: "done", title: "결핵·감시연보 피드백 반영", date: "12.01", note: "글꼴·글자 크기·색, 발간사, 판권, 그림 21·23" },
     { state: "done", title: "전체 조판본 검토(표지~판권)", date: "12.01", note: "결핵 110쪽·감시 166쪽 — '최종원고 교정교열 3차' 빨간 번호 질문 결핵 8건·감시 12건" },
-    { state: "now", title: "교정 (1차·2차)", date: "12.01", note: "제공처 교정 반영" },
+    { state: "done", title: "결핵연보 빨간 번호 회신 반영", date: "12.02", note: "질문 8건 회신, 발간사 수정본, 손글씨 PDF 3장 반영" },
+    { state: "now", title: "교정 (1차·2차)", date: "12.02", note: "4차 조판본(결핵 110쪽·감시 166쪽) — 발간사 두 책 같은 모양" },
     { state: "todo", title: "인쇄용 PDF 납품", date: "예정", note: "PDF/X-1a:2001, CMYK" }
   ]
 };
@@ -1043,6 +1043,118 @@ const PROOF3 = {
     ]
   }
 };
+// ---- 최종원고 교정교열 4차(2026-12-02): 결핵 빨간 번호 회신·발간사 수정본·손글씨 PDF 반영. 감시는 회신 대기(3차 질문 그대로)
+const PROOF4 = {
+  date: "2026-12-02",
+  message: [
+    "안녕하세요. 2025 대전광역시 결핵연보·감염병 감시연보 4차 조판본 보내드립니다.",
+    "",
+    "12월 2일 보내주신 회신과 발간사 수정본, 손글씨 PDF 내용을 반영해 두 책을 앞표지부터 뒤표지까지 다시 조판했습니다.",
+    "",
+    "[결핵연보]",
+    "발간사·10~11쪽·76~77쪽 수정 반영 (전체 110쪽)",
+    "",
+    "[감시연보]",
+    "발간사를 결핵연보와 같은 모양으로 수정 (전체 166쪽)",
+    "",
+    "감사합니다."
+  ].join("\n"),
+  tb: {
+    pages: 110,
+    files: [
+      { href: "files/r4_tb_spread.pdf", name: "2025 결핵연보_전체조판_1202_펼침면.pdf", ext: "PDF", desc: "책을 펼친 모양 57면(앞표지 오른쪽 홀로, 뒤표지 왼쪽 홀로)." },
+      { href: "files/r4_tb_book.pdf", name: "2025 결핵연보_전체조판_1202.pdf", ext: "PDF", desc: "같은 내용을 한 쪽씩(110쪽). 인쇄해 보실 때 쓰세요." }
+    ],
+    done: [
+      { w: "2쪽", t: "발간사 왼쪽 보라 면", d: "'발간사'와 '2025 대전광역시 결핵환자 신고현황 연보' 글자를 뺐습니다. 책 일러스트만 남았습니다." },
+      { w: "3쪽", t: "발간사 수정본", d: "'발간사' 글자는 두지 않았습니다. 문단 첫머리 들여쓰기, 서명의 '김 연 숙'만 2pt 크게·굵게, 글씨를 키워(8.6→9.7pt) 표시해 주신 선 근처까지 내렸습니다. 문장은 이전과 같습니다." },
+      { w: "10쪽", t: "'확인된 자'의 '자'", d: "'자'가 홀로 다음 줄에 가지 않게 윗줄로 올렸습니다(그 줄만 글자 사이를 아주 조금 좁힘). 그 결과 11쪽 첫 줄 '검사기준에 부합하는 검사결과가 없는 사람'도 10쪽으로 올라갔습니다." },
+      { w: "11쪽 표", t: "※ 문장의 둘째 줄", d: "'단순히 전원한 경우'를 윗줄 '다른' 글자 아래에서 시작하게 맞췄습니다. 표 안의 다른 ※ 문장도 같은 방식입니다." },
+      { w: "11쪽", t: "표 밑 주석", d: "'*「결핵예방법 시행규칙」 개정…' 주석을 표 왼쪽 끝에 맞춰 당겼습니다." },
+      { w: "76·77쪽", t: "표 14 아래 빈자리", d: "78쪽의 그림 26·27을 76쪽·77쪽 표 아래로 옮겼습니다." },
+      { w: "회신 1~8", t: "3차 질문 회신", d: "그림 6은 표 3 값, 발간사 2~3쪽 펼침, 판권 지금 항목, '명/10만 명', 4쪽 동그라미 값 그대로, 산출식 상자, 3·4장 같은 들여쓰기, 그림 21 표 값(92.1) — 모두 지금 조판에 반영되어 있습니다." }
+    ],
+    marks: []
+  },
+  gs: {
+    pages: 166,
+    files: [
+      { href: "files/r4_gs_spread.pdf", name: "2025 감시연보_전체조판_1202_펼침면.pdf", ext: "PDF", desc: "책을 펼친 모양 85면. 발간사를 결핵연보와 같은 모양으로 고쳤습니다." },
+      { href: "files/r4_gs_book.pdf", name: "2025 감시연보_전체조판_1202.pdf", ext: "PDF", desc: "같은 내용을 한 쪽씩(166쪽). 인쇄해 보실 때 쓰세요." }
+    ],
+    done: [
+      { w: "2~3쪽", t: "발간사", d: "결핵연보와 같은 모양: 왼쪽 파란 면은 일러스트만, 오른쪽 쪽은 '발간사' 글자 없이 글(9.7pt, 문단 첫머리 들여쓰기)·날짜·서명('김 연 숙'만 크게 굵게)." }
+    ]
+  }
+};
+const PF4_KEY = "proof4-check-20261202";
+function pf4Load() { try { return JSON.parse(localStorage.getItem(PF4_KEY) || "{}"); } catch (e) { return {}; } }
+function pf4Save(s) { try { localStorage.setItem(PF4_KEY, JSON.stringify(s)); } catch (e) {} }
+
+function proof4Page() {
+  document.title = "최종원고 교정교열 4차 · 결핵연보 회신 반영";
+  setTabs("proof4");
+  const st = pf4Load();
+  const fileCards = list => list.map(f => `
+    <a class="file" href="${f.href}" download="${esc(f.name)}">
+      <span class="ext">${f.ext}</span><strong>${esc(f.name)}</strong><span class="d">${esc(f.desc)}</span>
+      <span class="dl">내려받기 ↓</span></a>`).join("");
+  const done = PROOF4.tb.done.map(o => `<li><h3><span class="k">${esc(o.w)}</span>${esc(o.t)}</h3><p class="why">${esc(o.d)}</p></li>`).join("");
+  const marks = PROOF4.tb.marks.map((o, i) => `
+      <li class="chk mk${st["t" + i] ? " done" : ""}" data-id="t${i}">
+        <input type="checkbox" id="c4-t${i}" ${st["t" + i] ? "checked" : ""} aria-label="확인 완료">
+        <label for="c4-t${i}"><h3><span class="badge-n mono">${i + 1}</span><span class="pg">${esc(o.w)}</span>${esc(o.t)}</h3>
+          <p>${esc(o.d)}</p><p class="q3">${esc(o.q)}</p></label>
+      </li>`).join("");
+  app.innerHTML = `
+    <section class="plan-head">
+      <div class="eyebrow">Final manuscript · Round 4</div>
+      <h1>최종원고 교정교열 4차</h1>
+      <p>12월 2일 회신을 반영해 <b>결핵연보</b>와 <b>감시연보</b>를 앞표지부터 뒤표지까지 다시 조판했습니다.</p>
+      <div class="pf-sum"><span>결핵 <b class="mono">${PROOF4.tb.pages}</b>쪽</span><span>감시 <b class="mono">${PROOF4.gs.pages}</b>쪽</span><span>기준 <span class="mono">${PROOF4.date}</span></span></div>
+      <div class="msg3">
+        <div class="msg3-h"><b>확인 요청 메시지</b><span class="d mono">${PROOF4.date}</span></div>
+        <p class="msg3-t">${esc(PROOF4.message).replace("[결핵연보]", '<span class="mtag bk-tb">결핵연보</span>').replace("[감시연보]", '<span class="mtag bk-gs">감시연보</span>')}</p>
+      </div>
+      <div class="split3">
+        <a href="#pf4-tb" class="bk-tb"><span class="st ok">반영</span><strong>결핵연보</strong><span>전체 조판본 ${PROOF4.tb.pages}쪽</span></a>
+        <a href="#pf4-gs" class="bk-gs"><span class="st ok">반영</span><strong>감시연보</strong><span>전체 조판본 ${PROOF4.gs.pages}쪽 · 발간사 수정</span></a>
+      </div>
+    </section>
+
+    <section class="pf-step book bk-tb" id="pf4-tb">
+      <h2><span class="n">결핵연보</span>4차 조판본 <span class="st ok">반영</span></h2>
+      <p class="lead">빨간 번호 회신 8건, 발간사 수정본, 손글씨 PDF 3장(2~3쪽·6~7쪽·10~11쪽)을 반영했습니다. 6~7쪽 목차에는 표시가 없어 그대로 두었습니다.</p>
+      <div class="files">${fileCards(PROOF4.tb.files)}</div>
+      <h3 class="sub3">반영한 내용</h3>
+      <ul class="chg">${done}</ul>
+      ${PROOF4.tb.marks.length ? `<h3 class="sub3">PDF의 빨간 번호마다 진행 방식을 알려 주세요</h3>
+      <ol class="checks">${marks}</ol>` : ""}
+    </section>
+
+    <section class="pf-step book bk-gs" id="pf4-gs">
+      <h2><span class="n">감시연보</span>4차 조판본 <span class="st ok">반영</span></h2>
+      <div class="files">${fileCards(PROOF4.gs.files)}</div>
+      <h3 class="sub3">반영한 내용</h3>
+      <ul class="chg">${PROOF4.gs.done.map(o => `<li><h3><span class="k">${esc(o.w)}</span>${esc(o.t)}</h3><p class="why">${esc(o.d)}</p></li>`).join("")}</ul>
+    </section>
+
+    <div class="end">
+      <a class="btn" href="#proof3">← 교정교열 3차</a>
+      <a class="btn primary" href="#pf4-tb" id="pf4-top">처음으로 ↑</a>
+    </div>`;
+  app.querySelectorAll(".checks .chk input").forEach(cb => cb.addEventListener("change", () => {
+    const li = cb.closest(".chk"), s = pf4Load();
+    s[li.dataset.id] = cb.checked; pf4Save(s); li.classList.toggle("done", cb.checked);
+  }));
+  app.querySelectorAll('.split3 a:not([data-go]), #pf4-top').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const id = a.id === "pf4-top" ? null : a.getAttribute("href").slice(1);
+    if (id) document.getElementById(id).scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+  }));
+  window.scrollTo(0, 0);
+}
+
 const PF3_KEY = "proof3-check-20261201";
 function pf3Load() { try { return JSON.parse(localStorage.getItem(PF3_KEY) || "{}"); } catch (e) { return {}; } }
 function pf3Save(s) { try { localStorage.setItem(PF3_KEY, JSON.stringify(s)); } catch (e) {} }
@@ -1119,11 +1231,11 @@ function proof3Page() {
 }
 
 function route() {
-  if (!location.hash) history.replaceState(null, "", "#proof3");   // 기본 경로 = 교정교열 3차
+  if (!location.hash) history.replaceState(null, "", "#proof4");   // 기본 경로 = 교정교열 4차(2026-12-02)
   const h = location.hash.replace(/^#/, "");
   const m = h.match(/^plan-([123])(?:-\d+)?$/);   // 예전 상세 주소(#plan-2-5)도 시안 페이지로
   // 주소만으로 들어오면(해시 없음) 가장 최근 교정교열(3차) 화면을 먼저 보여 줌 — 홈은 #home
-  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3" || h === "") proof3Page(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
+  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4" || h === "") proof4Page(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
   withProgress();
 }
 // 모든 페이지에 진행 상황 패널을 붙임(홈은 이미 있음). 노드를 옮겨 담아 각 페이지의 이벤트는 그대로 유지
