@@ -168,6 +168,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{white-space:nowrap}
+.tabs a[hidden]{display:none}   /* 2026-12-05: 최종교정 메뉴만 보임 */
 
 /* 최종원고 교정교열 */
 .pf-sum{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
@@ -279,16 +280,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </head><body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home">2025 대전광역시 연보 시안</a>
+    <a class="brand" href="#final">2025 대전광역시 연보 시안</a>
     <nav class="tabs" aria-label="시안">
-      <a href="#plan-r" data-plan="r">수정안</a>
+      <a href="#plan-r" data-plan="r" hidden>수정안</a>
       <a href="#plan-1" data-plan="1" hidden>1안 기하 구성</a>
       <a href="#plan-2" data-plan="2" hidden>2안 데이터 흐름</a>
       <a href="#plan-3" data-plan="3" hidden>3안 연결 네트워크</a>
-      <a href="#proof" data-plan="proof">최종원고 교정교열</a>
-      <a href="#proof2" data-plan="proof2">최종원고 교정교열 2차</a>
-      <a href="#proof3" data-plan="proof3">최종원고 교정교열 3차</a>
-      <a href="#proof4" data-plan="proof4">최종원고 교정교열 4차</a>
+      <a href="#proof" data-plan="proof" hidden>최종원고 교정교열</a>
+      <a href="#proof2" data-plan="proof2" hidden>최종원고 교정교열 2차</a>
+      <a href="#proof3" data-plan="proof3" hidden>최종원고 교정교열 3차</a>
+      <a href="#proof4" data-plan="proof4" hidden>최종원고 교정교열 4차</a>
       <a href="#final" data-plan="final">최종교정</a>
     </nav>
   </div>
@@ -1138,9 +1139,7 @@ function finalPage() {
       <div class="files">${b.files.map(card).join("")}</div>
     </section>`).join("")}
     <p class="lead" style="margin-top:18px">${esc(FINAL.note)}</p>
-    <div class="end">
-      <a class="btn" href="#proof4">← 교정교열 4차</a>
-    </div>`;
+`;
   window.scrollTo(0, 0);
 }
 
