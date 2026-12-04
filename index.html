@@ -222,7 +222,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fixed{margin:16px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .fixed li span{color:var(--muted)}
 /* 최종원고 교정교열 3차 */
-.tabs a[data-plan="proof4"]{color:var(--fg);font-weight:700}
+.tabs a[data-plan="final"]{color:var(--fg);font-weight:700}
 .chg{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .chg li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .chg h3{font-size:15px;line-height:1.45}
@@ -289,6 +289,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#proof2" data-plan="proof2">최종원고 교정교열 2차</a>
       <a href="#proof3" data-plan="proof3">최종원고 교정교열 3차</a>
       <a href="#proof4" data-plan="proof4">최종원고 교정교열 4차</a>
+      <a href="#final" data-plan="final">최종교정</a>
     </nav>
   </div>
 </header>
@@ -393,7 +394,7 @@ function setTabs(k) {
 
 // 전체 진행 상황 — 단계가 바뀌면 이 목록의 state만 고친다. done 완료 · now 진행 중 · wait 회신 대기 · todo 예정
 const PROGRESS = {
-  updated: "2026-12-02",
+  updated: "2026-12-04",
   steps: [
     { state: "done", title: "기존 자료·원고 분석", date: "11.14", note: "2023·2024 연보, 결핵연보 원고 검토" },
     { state: "done", title: "1차 시안 (1·2·3안)", date: "11.14–15", note: "표지·내지 디자인 시스템 3가지 방향" },
@@ -409,8 +410,9 @@ const PROGRESS = {
     { state: "done", title: "결핵·감시연보 피드백 반영", date: "12.01", note: "글꼴·글자 크기·색, 발간사, 판권, 그림 21·23" },
     { state: "done", title: "전체 조판본 검토(표지~판권)", date: "12.01", note: "결핵 110쪽·감시 166쪽 — '최종원고 교정교열 3차' 빨간 번호 질문 결핵 8건·감시 12건" },
     { state: "done", title: "결핵연보 빨간 번호 회신 반영", date: "12.02", note: "질문 8건 회신, 발간사 수정본, 손글씨 PDF 3장 반영" },
-    { state: "now", title: "교정 (1차·2차)", date: "12.02", note: "4차 조판본(결핵 110쪽·감시 166쪽) — 발간사 두 책 같은 모양" },
-    { state: "todo", title: "인쇄용 PDF 납품", date: "예정", note: "PDF/X-1a:2001, CMYK" }
+    { state: "done", title: "교정 (1차·2차)", date: "12.02", note: "4차 조판본(결핵 110쪽·감시 166쪽) — 발간사 두 책 같은 모양" },
+    { state: "done", title: "최종교정", date: "12.04", note: "결핵 표 14·그림 26·27 수정(전국 445명) 반영, 인쇄용 최종 PDF 정리" },
+    { state: "now", title: "인쇄 진행", date: "12.04", note: "최종 PDF(한쪽·펼침면·표지 펼침·내지) 인쇄소 전달" }
   ]
 };
 const ICON_COUNT = 24;   // 공통 일러스트 수 (컬러변경시안/_src/common_icons.py ORDER)
@@ -1087,6 +1089,60 @@ const PROOF4 = {
     ]
   }
 };
+// ---- 최종교정(2026-12-04): 인쇄용 최종 PDF 내려받기 + 작업 요약
+const FINAL = {
+  date: "2026-12-04",
+  summary: [
+    "12.04 결핵연보 4차 최종원고 반영 — 표 14·그림 26·27 전국 다제내성/리팜핀내성결핵 환자 수 수정(2025 전국 383명 → 445명), 5쪽 요약 문장도 445명으로 맞춤",
+    "그림 6은 확정대로 표 3 값 유지(새 엑셀에서 옛 값으로 돌아간 7칸을 다시 맞춤)",
+    "12.02 발간사 두 책 같은 모양('발간사' 글자 없음), 결핵 10~11쪽 줄 맞춤, 표 14 아래 그림 26·27 배치",
+    "검토용 빨간 번호 없음 — 아래 파일이 인쇄용 최종본입니다"
+  ],
+  books: [
+    { key: "tb", name: "결핵연보", pages: "본문 108쪽 · 표지 포함 110쪽", files: [
+      { href: "files/final_tb_spread.pdf", name: "2025 결핵연보_최종_펼침면(57면).pdf", ext: "PDF", desc: "양쪽 페이지 — 책을 펼친 모양으로 확인용" },
+      { href: "files/final_tb_book.pdf", name: "2025 결핵연보_최종_한쪽(110쪽).pdf", ext: "PDF", desc: "한쪽 페이지 — 앞표지부터 뒤표지까지" },
+      { href: "files/final_tb_cover.pdf", name: "2025 결핵연보_최종_표지(뒤-책등-앞).pdf", ext: "PDF", desc: "전체 표지 — 뒤표지 + 책등(세네카) 5mm + 앞표지, 357×250mm" },
+      { href: "files/final_tb_inner.pdf", name: "2025 결핵연보_최종_내지(108쪽).pdf", ext: "PDF", desc: "인쇄소 전달용 내지만(표지 제외) 176×250mm" }
+    ] },
+    { key: "gs", name: "감시연보", pages: "본문 164쪽 · 표지 포함 166쪽", files: [
+      { href: "files/final_gs_spread.pdf", name: "2025 감시연보_최종_펼침면(85면).pdf", ext: "PDF", desc: "양쪽 페이지 — 책을 펼친 모양으로 확인용" },
+      { href: "files/final_gs_book.pdf", name: "2025 감시연보_최종_한쪽(166쪽).pdf", ext: "PDF", desc: "한쪽 페이지 — 앞표지부터 뒤표지까지" },
+      { href: "files/final_gs_cover.pdf", name: "2025 감시연보_최종_표지(뒤-책등-앞).pdf", ext: "PDF", desc: "전체 표지 — 뒤표지 + 책등(세네카) 8mm + 앞표지, 도련 3mm 포함 365.8×256.1mm" },
+      { href: "files/final_gs_inner.pdf", name: "2025 감시연보_최종_내지(164쪽).pdf", ext: "PDF", desc: "인쇄소 전달용 내지만(표지 제외) 176×250mm" }
+    ] }
+  ],
+  note: "책등(세네카) 폭은 종이 두께에 따라 달라질 수 있어 인쇄소에서 최종 폭을 확인해 주세요."
+};
+
+function finalPage() {
+  document.title = "최종교정 · 인쇄용 최종 PDF";
+  setTabs("final");
+  const card = f => `
+    <a class="file" href="${f.href}" download="${esc(f.name)}">
+      <span class="ext">${f.ext}</span><strong>${esc(f.name)}</strong><span class="d">${esc(f.desc)}</span>
+      <span class="dl">내려받기 ↓</span></a>`;
+  app.innerHTML = `
+    <section class="plan-head">
+      <div class="eyebrow">Final proof · Print ready</div>
+      <h1>최종교정</h1>
+      <p>교정을 모두 반영한 <b>결핵연보</b>와 <b>감시연보</b> 인쇄용 최종 PDF입니다.</p>
+      <div class="pf-sum"><span>결핵 <b class="mono">110</b>쪽</span><span>감시 <b class="mono">166</b>쪽</span><span>기준 <span class="mono">${FINAL.date}</span></span></div>
+      <ul class="chg">${FINAL.summary.map(t => `<li><p class="why" style="margin:0;color:var(--fg)">${esc(t)}</p></li>`).join("")}</ul>
+    </section>
+    ${FINAL.books.map(b => `
+    <section class="pf-step book bk-${b.key}" id="fn-${b.key}">
+      <h2><span class="n">${b.name}</span>인쇄용 최종본 <span class="st ok">최종</span></h2>
+      <p class="lead">${b.pages}</p>
+      <div class="files">${b.files.map(card).join("")}</div>
+    </section>`).join("")}
+    <p class="lead" style="margin-top:18px">${esc(FINAL.note)}</p>
+    <div class="end">
+      <a class="btn" href="#proof4">← 교정교열 4차</a>
+    </div>`;
+  window.scrollTo(0, 0);
+}
+
 const PF4_KEY = "proof4-check-20261202";
 function pf4Load() { try { return JSON.parse(localStorage.getItem(PF4_KEY) || "{}"); } catch (e) { return {}; } }
 function pf4Save(s) { try { localStorage.setItem(PF4_KEY, JSON.stringify(s)); } catch (e) {} }
@@ -1231,11 +1287,11 @@ function proof3Page() {
 }
 
 function route() {
-  if (!location.hash) history.replaceState(null, "", "#proof4");   // 기본 경로 = 교정교열 4차(2026-12-02)
+  if (!location.hash) history.replaceState(null, "", "#final");   // 기본 경로 = 최종교정(2026-12-04)
   const h = location.hash.replace(/^#/, "");
   const m = h.match(/^plan-([123])(?:-\d+)?$/);   // 예전 상세 주소(#plan-2-5)도 시안 페이지로
   // 주소만으로 들어오면(해시 없음) 가장 최근 교정교열(3차) 화면을 먼저 보여 줌 — 홈은 #home
-  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4" || h === "") proof4Page(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
+  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final" || h === "") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
   withProgress();
 }
 // 모든 페이지에 진행 상황 패널을 붙임(홈은 이미 있음). 노드를 옮겨 담아 각 페이지의 이벤트는 그대로 유지
