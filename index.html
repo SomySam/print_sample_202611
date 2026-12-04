@@ -411,8 +411,8 @@ const PROGRESS = {
     { state: "done", title: "전체 조판본 검토(표지~판권)", date: "12.01", note: "결핵 110쪽·감시 166쪽 — '최종원고 교정교열 3차' 빨간 번호 질문 결핵 8건·감시 12건" },
     { state: "done", title: "결핵연보 빨간 번호 회신 반영", date: "12.02", note: "질문 8건 회신, 발간사 수정본, 손글씨 PDF 3장 반영" },
     { state: "done", title: "교정 (1차·2차)", date: "12.02", note: "4차 조판본(결핵 110쪽·감시 166쪽) — 발간사 두 책 같은 모양" },
-    { state: "done", title: "최종교정", date: "12.04", note: "결핵 표 14·그림 26·27 수정(전국 445명) 반영, 인쇄용 최종 PDF 정리" },
-    { state: "now", title: "인쇄 진행", date: "12.04", note: "최종 PDF(한쪽·펼침면·표지 펼침·내지) 인쇄소 전달" }
+    { state: "done", title: "최종교정", date: "12.05", note: "결핵 표 14·그림 26·27 수정(전국 445명) 반영, 결핵 표지 도련 3mm·책등 8mm, 전 파일 PDF/X-1a 변환" },
+    { state: "now", title: "인쇄 진행", date: "12.05", note: "최종 PDF(한쪽·펼침면·표지 펼침·내지) 인쇄소 전달" }
   ]
 };
 const ICON_COUNT = 24;   // 공통 일러스트 수 (컬러변경시안/_src/common_icons.py ORDER)
@@ -1089,30 +1089,31 @@ const PROOF4 = {
     ]
   }
 };
-// ---- 최종교정(2026-12-04): 인쇄용 최종 PDF 내려받기 + 작업 요약
+// ---- 최종교정(2026-12-04, 12-05 인쇄 사양 반영): 인쇄용 최종 PDF 내려받기 + 작업 요약
 const FINAL = {
-  date: "2026-12-04",
+  date: "2026-12-05",
   summary: [
+    "12.05 인쇄 사양 — 모든 파일을 PDF/X-1a:2001(CMYK, FOGRA39)로 변환, 결핵 표지에 도련 3mm 추가·책등 8mm로 변경",
     "12.04 결핵연보 4차 최종원고 반영 — 표 14·그림 26·27 전국 다제내성/리팜핀내성결핵 환자 수 수정(2025 전국 383명 → 445명), 5쪽 요약 문장도 445명으로 맞춤",
     "그림 6은 확정대로 표 3 값 유지(새 엑셀에서 옛 값으로 돌아간 7칸을 다시 맞춤)",
     "12.02 발간사 두 책 같은 모양('발간사' 글자 없음), 결핵 10~11쪽 줄 맞춤, 표 14 아래 그림 26·27 배치",
-    "검토용 빨간 번호 없음 — 아래 파일이 인쇄용 최종본입니다"
+    "검토용 빨간 번호 없음, 본문 내용은 12.04판과 같음 — 아래 파일이 인쇄용 최종본입니다"
   ],
   books: [
     { key: "tb", name: "결핵연보", pages: "본문 108쪽 · 표지 포함 110쪽", files: [
-      { href: "files/final_tb_spread.pdf", name: "2025 결핵연보_최종_펼침면(57면).pdf", ext: "PDF", desc: "양쪽 페이지 — 책을 펼친 모양으로 확인용" },
-      { href: "files/final_tb_book.pdf", name: "2025 결핵연보_최종_한쪽(110쪽).pdf", ext: "PDF", desc: "한쪽 페이지 — 앞표지부터 뒤표지까지" },
-      { href: "files/final_tb_cover.pdf", name: "2025 결핵연보_최종_표지(뒤-책등-앞).pdf", ext: "PDF", desc: "전체 표지 — 뒤표지 + 책등(세네카) 5mm + 앞표지, 357×250mm" },
-      { href: "files/final_tb_inner.pdf", name: "2025 결핵연보_최종_내지(108쪽).pdf", ext: "PDF", desc: "인쇄소 전달용 내지만(표지 제외) 176×250mm" }
+      { href: "files/final_tb_spread.pdf", name: "2025 결핵연보_최종_펼침면(57면)_PDFX1a.pdf", ext: "PDF", desc: "양쪽 페이지 — 책을 펼친 모양으로 확인용" },
+      { href: "files/final_tb_book.pdf", name: "2025 결핵연보_최종_한쪽(110쪽)_PDFX1a.pdf", ext: "PDF", desc: "한쪽 페이지 — 앞표지부터 뒤표지까지" },
+      { href: "files/final_tb_cover.pdf", name: "2025 결핵연보_최종_표지(뒤-책등-앞)_PDFX1a.pdf", ext: "PDF", desc: "전체 표지 — 뒤표지 + 책등(세네카) 8mm + 앞표지, 도련 3mm 포함 366×256mm" },
+      { href: "files/final_tb_inner.pdf", name: "2025 결핵연보_최종_내지(108쪽)_PDFX1a.pdf", ext: "PDF", desc: "인쇄소 전달용 내지만(표지 제외) 176×250mm" }
     ] },
     { key: "gs", name: "감시연보", pages: "본문 164쪽 · 표지 포함 166쪽", files: [
-      { href: "files/final_gs_spread.pdf", name: "2025 감시연보_최종_펼침면(85면).pdf", ext: "PDF", desc: "양쪽 페이지 — 책을 펼친 모양으로 확인용" },
-      { href: "files/final_gs_book.pdf", name: "2025 감시연보_최종_한쪽(166쪽).pdf", ext: "PDF", desc: "한쪽 페이지 — 앞표지부터 뒤표지까지" },
-      { href: "files/final_gs_cover.pdf", name: "2025 감시연보_최종_표지(뒤-책등-앞).pdf", ext: "PDF", desc: "전체 표지 — 뒤표지 + 책등(세네카) 8mm + 앞표지, 도련 3mm 포함 365.8×256.1mm" },
-      { href: "files/final_gs_inner.pdf", name: "2025 감시연보_최종_내지(164쪽).pdf", ext: "PDF", desc: "인쇄소 전달용 내지만(표지 제외) 176×250mm" }
+      { href: "files/final_gs_spread.pdf", name: "2025 감시연보_최종_펼침면(85면)_PDFX1a.pdf", ext: "PDF", desc: "양쪽 페이지 — 책을 펼친 모양으로 확인용" },
+      { href: "files/final_gs_book.pdf", name: "2025 감시연보_최종_한쪽(166쪽)_PDFX1a.pdf", ext: "PDF", desc: "한쪽 페이지 — 앞표지부터 뒤표지까지" },
+      { href: "files/final_gs_cover.pdf", name: "2025 감시연보_최종_표지(뒤-책등-앞)_PDFX1a.pdf", ext: "PDF", desc: "전체 표지 — 뒤표지 + 책등(세네카) 8mm + 앞표지, 도련 3mm 포함 365.8×256.1mm" },
+      { href: "files/final_gs_inner.pdf", name: "2025 감시연보_최종_내지(164쪽)_PDFX1a.pdf", ext: "PDF", desc: "인쇄소 전달용 내지만(표지 제외) 176×250mm" }
     ] }
   ],
-  note: "책등(세네카) 폭은 종이 두께에 따라 달라질 수 있어 인쇄소에서 최종 폭을 확인해 주세요."
+  note: "모든 파일은 PDF/X-1a:2001(CMYK, 출력 조건 FOGRA39 코팅지)입니다. 표지는 두 책 모두 사방 도련 3mm를 포함하고 재단 크기(TrimBox)가 지정되어 있습니다. 책등(세네카)은 8mm로 맞췄으며, 종이 두께에 따른 최종 폭은 인쇄소에서 따로 조판합니다."
 };
 
 function finalPage() {
