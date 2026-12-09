@@ -280,7 +280,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </head><body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#final2">2025 대전광역시 연보 시안</a>
+    <a class="brand" href="#final3">2025 대전광역시 연보 시안</a>
     <nav class="tabs" aria-label="시안">
       <a href="#plan-r" data-plan="r" hidden>수정안</a>
       <a href="#plan-1" data-plan="1" hidden>1안 기하 구성</a>
@@ -290,7 +290,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#proof2" data-plan="proof2" hidden>최종원고 교정교열 2차</a>
       <a href="#proof3" data-plan="proof3" hidden>최종원고 교정교열 3차</a>
       <a href="#proof4" data-plan="proof4" hidden>최종원고 교정교열 4차</a>
-      <a href="#final2" data-plan="final">최종교정</a>
+      <a href="#final3" data-plan="final">최종교정</a>
     </nav>
   </div>
 </header>
@@ -1230,6 +1230,43 @@ const CHECK_1207 = [
   "표 51~53의 결핵 2021~2023(월·연령·성별) → 신환자 기준 주석으로 확정했습니다.",
   "표 53 장티푸스 2021 성별 → 12.09 회신 값(27·34 / 0·2)으로 반영했습니다. 표 52 결핵 2024 대전 연령별 값은 그대로 확정했습니다."
 ];
+// ---- 최종교정 3(2026-12-09): 결핵연보는 인쇄 파일 내려받기만, 감시연보는 이번(12.09) 수정 내용만
+function final3Page() {
+  document.title = "최종교정 · 인쇄용 최종 PDF";
+  setTabs("final");
+  const card = f => `
+    <a class="file" href="${f.href}?v=${FILE_V[f.href.includes('_tb_') ? 'tb' : 'gs']}" download="${esc(f.name)}">
+      <span class="ext">${f.ext}</span><strong>${esc(f.name)}</strong><span class="d">${esc(f.desc)}</span>
+      <span class="dl">내려받기 ↓</span></a>`;
+  const tb = FINAL.books.find(b => b.key === "tb"), gs = FINAL.books.find(b => b.key === "gs");
+  const now = CHANGES_1207[0];
+  app.innerHTML = `
+    <section class="plan-head">
+      <div class="eyebrow">Final proof · Print ready</div>
+      <h1>최종교정</h1>
+      <p><b>결핵연보</b>와 <b>감시연보</b> 인쇄용 최종 PDF입니다.</p>
+      <div class="pf-sum"><span>결핵 <b class="mono">110</b>쪽</span><span>감시 <b class="mono">166</b>쪽</span><span>기준 <span class="mono">${FINAL.date}</span></span></div>
+    </section>
+    <section class="pf-step book bk-tb" id="fn-tb">
+      <h2><span class="n">${tb.name}</span>인쇄용 최종본 <span class="st ok">완료</span></h2>
+      <p class="lead">${tb.pages}</p>
+      <div class="files">${tb.files.map(card).join("")}</div>
+    </section>
+    <section class="pf-step book bk-gs" id="fn-gs">
+      <h2><span class="n">${gs.name}</span>인쇄용 최종본 <span class="st ok">최종</span></h2>
+      <p class="lead">${gs.pages}</p>
+      <div class="files">${gs.files.map(card).join("")}</div>
+      <h3 style="margin:26px 0 0;font-size:17px">이번 수정 내용 (12.09 제공처 회신 반영)</h3>
+      <ul class="chg">${now.items.map(o => `<li><h3><span class="k">${esc(o.w)}</span>${esc(o.t)}</h3>
+        <dl class="ba"><dt>수정 전</dt><dd class="old">${esc(o.b)}</dd><dt>수정 후</dt><dd>${esc(o.a)}</dd></dl>
+        ${o.d ? `<p class="why">${esc(o.d)}</p>` : ""}</li>`).join("")}</ul>
+      <p class="lead" style="margin-top:14px">그 밖의 확인 요청(표 3 결핵 제외, 월별 합 차이, 자치구 결핵, 표 51~53 주석, 표 52 결핵 연령)은 지금 상태로 확정했습니다.</p>
+    </section>
+    <p class="lead" style="margin-top:18px">${esc(FINAL.note)}</p>
+`;
+  window.scrollTo(0, 0);
+}
+
 function finalPage() {
   document.title = "최종교정 · 인쇄용 최종 PDF";
   setTabs("final");
@@ -1411,11 +1448,11 @@ function proof3Page() {
 }
 
 function route() {
-  if (!location.hash || location.hash === "#final") history.replaceState(null, "", "#final2");   // 기본 경로 = 최종교정 2(2026-12-08, 새 PDF 주소)
+  if (!location.hash || location.hash === "#final") history.replaceState(null, "", "#final3");   // 기본 경로 = 최종교정 3(2026-12-09)
   const h = location.hash.replace(/^#/, "");
   const m = h.match(/^plan-([123])(?:-\d+)?$/);   // 예전 상세 주소(#plan-2-5)도 시안 페이지로
   // 주소만으로 들어오면(해시 없음) 가장 최근 교정교열(3차) 화면을 먼저 보여 줌 — 홈은 #home
-  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final2" || h === "final" || h === "") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
+  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final3" || h === "final" || h === "") final3Page(); else if (h === "final2") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
   withProgress();
 }
 // 모든 페이지에 진행 상황 패널을 붙임(홈은 이미 있음). 노드를 옮겨 담아 각 페이지의 이벤트는 그대로 유지
