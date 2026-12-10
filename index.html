@@ -280,7 +280,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </head><body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#final3">2025 대전광역시 연보 시안</a>
+    <a class="brand" href="#final4">2025 대전광역시 연보 시안</a>
     <nav class="tabs" aria-label="시안">
       <a href="#plan-r" data-plan="r" hidden>수정안</a>
       <a href="#plan-1" data-plan="1" hidden>1안 기하 구성</a>
@@ -290,7 +290,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <a href="#proof2" data-plan="proof2" hidden>최종원고 교정교열 2차</a>
       <a href="#proof3" data-plan="proof3" hidden>최종원고 교정교열 3차</a>
       <a href="#proof4" data-plan="proof4" hidden>최종원고 교정교열 4차</a>
-      <a href="#final3" data-plan="final">최종교정</a>
+      <a href="#final4" data-plan="final">최종교정</a>
     </nav>
   </div>
 </header>
@@ -1094,9 +1094,9 @@ const PROOF4 = {
 };
 // ---- 최종교정(2026-12-04, 12-05 인쇄 사양 반영): 인쇄용 최종 PDF 내려받기 + 작업 요약
 // 파일을 바꿔 올릴 때마다 FILE_V를 올리면 브라우저·CDN 캐시와 상관없이 새 PDF를 받음
-const FILE_V = { tb: "20261205", gs: "20261209" };
+const FILE_V = { tb: "20261205", gs: "20261210" };
 const FINAL = {
-  date: "2026-12-09",
+  date: "2026-12-10",
   summary: [
     "12.09 제공처 회신 반영 — 대전 결핵 2021~2023년은 신환자 기준(404·368·311, 주석·32쪽 문장 포함), 표 53 장티푸스 2021년 성별 값(27·34 / 0·2). 나머지 확인 요청은 지금 상태로 확정",
     "12.08 감시연보 표의 '–'(해당 없음)를 숫자와 같이 오른쪽 끝으로 정렬(요청 반영, 466칸·31쪽) — 수치·쪽 배치는 12.07과 같음",
@@ -1265,6 +1265,27 @@ function final3Page() {
     <p class="lead" style="margin-top:18px">${esc(FINAL.note)}</p>
 `;
   window.scrollTo(0, 0);
+}
+
+// ---- 최종교정 4(2026-12-10): 12.10 제공처 최종 데이터 반영
+const CHANGES_1210 = [
+  "표 3 — 2021년 전국 646,048 → 650,370, 2024년 전국·서울·대구·인천·경북 1건씩 수정, '시·도 미분류' 주석 추가 (24쪽 요약 문장도 156,249명으로)",
+  "다빈도 순위표(표 4·5, 자치구 표 14·21·28·35·42) — 모든 연도에 결핵을 넣어 순위 다시 매김, 발생률 소수점 정리",
+  "결핵 주석 — 자치구 표·표 49~54를 '2021~2023년 대전은 신환자, 2024년 이후는 결핵환자 기준'으로",
+  "반올림 값 정리 — 표 12(46.3), 자치구 성별표(60.1), 표 50·그림 자료(12.9) 등",
+  "표 51 월별 — E형간염 2022년 1월, 파상풍·발진열·백일해 월별 값 수정(연간 합계와 맞음)",
+  "표 52 — 대전 결핵 2024년 연령별 값 수정(합계 369명), 코로나19 2021년 '미상 8건 제외' 주석",
+  "CJD 2021년 전국 — 표 51~54 모두 68건으로 통일",
+  "엠폭스(표 51~54) — 2021년 0, 2024년 전국 17건 반영",
+  "표 3 아래 '결핵 포함' 주석은 넣지 않음 — 표 3 값은 결핵을 뺀 값이라 기존 '표본감시 감염병 및 결핵 제외' 유지"
+];
+function final4Page() {
+  final3Page();
+  const gsSec = document.getElementById("fn-gs");
+  gsSec.querySelectorAll("h3, ul.chg, p.lead:not(:first-of-type)").forEach(e => e.remove());
+  gsSec.insertAdjacentHTML("beforeend", `
+      <h3 style="margin:26px 0 8px;font-size:17px">12.10 최종 데이터 반영 — 수정 내용</h3>
+      <ul style="margin:0;padding-left:20px;line-height:1.75">${CHANGES_1210.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`);
 }
 
 function finalPage() {
@@ -1448,11 +1469,11 @@ function proof3Page() {
 }
 
 function route() {
-  if (!location.hash || location.hash === "#final") history.replaceState(null, "", "#final3");   // 기본 경로 = 최종교정 3(2026-12-09)
+  if (!location.hash || location.hash === "#final") history.replaceState(null, "", "#final4");   // 기본 경로 = 최종교정 3(2026-12-09)
   const h = location.hash.replace(/^#/, "");
   const m = h.match(/^plan-([123])(?:-\d+)?$/);   // 예전 상세 주소(#plan-2-5)도 시안 페이지로
   // 주소만으로 들어오면(해시 없음) 가장 최근 교정교열(3차) 화면을 먼저 보여 줌 — 홈은 #home
-  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final3" || h === "final" || h === "") final3Page(); else if (h === "final2") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
+  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final4" || h === "final" || h === "") final4Page(); else if (h === "final3") final3Page(); else if (h === "final2") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
   withProgress();
 }
 // 모든 페이지에 진행 상황 패널을 붙임(홈은 이미 있음). 노드를 옮겨 담아 각 페이지의 이벤트는 그대로 유지
