@@ -395,7 +395,7 @@ function setTabs(k) {
 
 // 전체 진행 상황 — 단계가 바뀌면 이 목록의 state만 고친다. done 완료 · now 진행 중 · wait 회신 대기 · todo 예정
 const PROGRESS = {
-  updated: "2026-12-09",
+  updated: "2026-12-10",
   steps: [
     { state: "done", title: "기존 자료·원고 분석", date: "11.14", note: "2023·2024 연보, 결핵연보 원고 검토" },
     { state: "done", title: "1차 시안 (1·2·3안)", date: "11.14–15", note: "표지·내지 디자인 시스템 3가지 방향" },
@@ -414,7 +414,7 @@ const PROGRESS = {
     { state: "done", title: "교정 (1차·2차)", date: "12.02", note: "4차 조판본(결핵 110쪽·감시 166쪽) — 발간사 두 책 같은 모양" },
     { state: "done", title: "최종교정", date: "12.05", note: "결핵 표 14·그림 26·27 수정(전국 445명) 반영, 결핵 표지 도련 3mm·책등 8mm, 전 파일 PDF/X-1a 변환" },
     { state: "done", title: "결핵연보 완료", date: "12.08", note: "12.05판(PDF/X-1a)으로 확정 — 추가 수정 없음" },
-    { state: "now", title: "감시연보 수정 데이터 반영", date: "12.07–09", note: "수정항목 12건 회신·수정 엑셀 반영 — 결핵 전체 환자 기준, 표 3 결핵 제외, 2023 대전 새 인구, 0/– 표기, 그림 제목 '대전광역시', 발간사 12월 · 12.08 표의 – 오른쪽 정렬 · 12.09 대전 결핵 2021~2023 신환자 기준, 표 53 장티푸스" },
+    { state: "now", title: "감시연보 수정 데이터 반영", date: "12.07–10", note: "" },
     { state: "todo", title: "인쇄 진행", date: "", note: "최종 PDF(한쪽·펼침면·표지 펼침·내지) 인쇄소 전달" }
   ]
 };
@@ -427,7 +427,7 @@ function progressPanel() {
       <li class="step ${x.state}"${x.state === "now" ? ' aria-current="step"' : ""}>
         <span class="dot" aria-hidden="true">${x.state === "done" ? "✓" : i + 1}</span>
         <div><h3>${esc(x.title)}<span class="state">${x.state === "done" ? `<span class="mono">${esc(x.date)}</span>` : STATE_KO[x.state] + (x.state === "now" && x.date ? ` <span class="mono">${esc(x.date)}</span>` : "")}</span></h3>
-        <p>${esc(x.note)}</p></div>
+        ${x.note ? `<p>${esc(x.note)}</p>` : ""}</div>
       </li>`).join("");
   return `
     <aside class="progress" aria-label="전체 진행 상황">
