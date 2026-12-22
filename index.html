@@ -165,10 +165,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){*{transition:none!important} html{scroll-behavior:auto}}
 
 /* 상단 메뉴가 좁은 화면에서 넘치지 않게 */
-.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{max-width:100%;flex-wrap:wrap}
 .tabs a{white-space:nowrap}
-.tabs a[hidden]{display:none}   /* 2026-12-05: 최종교정 메뉴만 보임 */
+.tabs a[data-plan="final"]{font-weight:700;color:var(--fg)}   /* 2026-12-22: 메뉴 전체 표시, 최종교정만 굵게 */
+
+/* 소개(첫 페이지) */
+.about h2{font-size:20px;font-weight:700;margin:36px 0 12px}
+.about .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.about .panel strong{display:block;font-size:16px;line-height:1.45}
+.about .panel p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.about .how{list-style:none;margin:0;padding:0;counter-reset:how}
+.about .how li{counter-increment:how;display:grid;grid-template-columns:32px minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line)}
+.about .how li::before{content:counter(how);font-weight:700;color:var(--accent)}
+.about .how h3{font-size:15px;font-weight:700}
+.about .how p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.about .btn{margin-top:20px}
+@media (max-width:640px){.about .books{grid-template-columns:1fr}}
+.foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot .wrap{padding-block:20px 28px}
+.foot p{margin:0}
+.foot b{color:var(--fg);font-weight:700}
 
 /* 최종원고 교정교열 */
 .pf-sum{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--muted)}
@@ -280,21 +296,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </head><body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#final4">2025 대전광역시 연보 시안</a>
-    <nav class="tabs" aria-label="시안">
-      <a href="#plan-r" data-plan="r" hidden>수정안</a>
-      <a href="#plan-1" data-plan="1" hidden>1안 기하 구성</a>
-      <a href="#plan-2" data-plan="2" hidden>2안 데이터 흐름</a>
-      <a href="#plan-3" data-plan="3" hidden>3안 연결 네트워크</a>
-      <a href="#proof" data-plan="proof" hidden>최종원고 교정교열</a>
-      <a href="#proof2" data-plan="proof2" hidden>최종원고 교정교열 2차</a>
-      <a href="#proof3" data-plan="proof3" hidden>최종원고 교정교열 3차</a>
-      <a href="#proof4" data-plan="proof4" hidden>최종원고 교정교열 4차</a>
+    <a class="brand" href="#intro">2025 대전광역시 연보 시안</a>
+    <nav class="tabs" aria-label="진행 순서">
+      <a href="#intro" data-plan="intro">소개</a>
+      <a href="#plan-1" data-plan="1">1안</a>
+      <a href="#plan-2" data-plan="2">2안</a>
+      <a href="#plan-3" data-plan="3">3안</a>
+      <a href="#plan-r" data-plan="r">수정안</a>
+      <a href="#proof" data-plan="proof">1차교정</a>
+      <a href="#proof2" data-plan="proof2">2차교정</a>
+      <a href="#proof3" data-plan="proof3">3차교정</a>
+      <a href="#proof4" data-plan="proof4">4차교정</a>
       <a href="#final4" data-plan="final">최종교정</a>
     </nav>
   </div>
 </header>
 <main class="wrap" id="app"></main>
+<footer class="foot"><div class="wrap"><p>이 프로젝트는 <b>디큐브커뮤니케이션</b>에서 진행합니다.</p></div></footer>
 
 <script>
 // 이미지를 바꿔 올릴 때마다 IMG_V를 올리면 브라우저·CDN 캐시와 상관없이 새 이미지가 보임
@@ -1467,12 +1485,44 @@ function proof3Page() {
   window.scrollTo(0, 0);
 }
 
+// ---- 소개(첫 페이지, 2026-12-22): 프로젝트 개요·목표와 사이트로 소통하는 방법
+function introPage() {
+  document.title = "2025 대전광역시 연보 제작 소개";
+  setTabs("intro");
+  app.innerHTML = `
+   <div class="about">
+    <section class="plan-head">
+      <h1>2025 대전광역시<br>결핵연보 · 감염병 감시연보</h1>
+      <p>대전광역시의 2025년 결핵과 감염병 통계를 두 권의 연보로 만드는 프로젝트입니다. 정확한 수치를 읽기 쉬운 표와 그림으로 정리해 인쇄용 책으로 완성하는 것이 목표입니다.</p>
+    </section>
+    <section>
+      <h2>만드는 책</h2>
+      <div class="books">
+        <div class="panel"><strong>${esc(BOOK.tb.full)}</strong><p>110쪽, 183 × 258mm</p></div>
+        <div class="panel"><strong>${esc(BOOK.gs.full)}</strong><p>166쪽, 183 × 258mm</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>이 사이트로 소통하는 방법</h2>
+      <ol class="how">
+        <li><div><h3>메뉴에서 단계 고르기</h3><p>위쪽 메뉴는 시안, 수정안, 교정, 최종교정까지 진행한 순서입니다. 가장 최근 결과는 굵게 표시한 최종교정에 있습니다.</p></div></li>
+        <li><div><h3>시안과 교정본 보기</h3><p>시안은 화면에서 바로 보고, 교정본은 PDF로 내려받아 확인합니다.</p></div></li>
+        <li><div><h3>의견 보내기</h3><p>고칠 곳이 있으면 책 이름과 쪽 번호를 적어 담당자에게 알려 주세요.</p></div></li>
+        <li><div><h3>반영 결과 확인하기</h3><p>의견을 반영한 새 교정본을 다음 단계 메뉴에 올립니다. 지금 어디까지 왔는지는 진행 상황에서 볼 수 있습니다.</p></div></li>
+      </ol>
+      <a class="btn primary" href="#final4">최종교정 보기</a>
+    </section>
+   </div>`;
+  window.scrollTo(0, 0);
+}
+
 function route() {
-  if (!location.hash || location.hash === "#final") history.replaceState(null, "", "#final4");   // 기본 경로 = 최종교정 3(2026-12-09)
+  if (!location.hash) history.replaceState(null, "", "#intro");   // 첫 페이지 = 소개(2026-12-22)
+  if (location.hash === "#final") history.replaceState(null, "", "#final4");
   const h = location.hash.replace(/^#/, "");
   const m = h.match(/^plan-([123])(?:-\d+)?$/);   // 예전 상세 주소(#plan-2-5)도 시안 페이지로
-  // 주소만으로 들어오면(해시 없음) 가장 최근 교정교열(3차) 화면을 먼저 보여 줌 — 홈은 #home
-  if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final4" || h === "final" || h === "") final4Page(); else if (h === "final3") final3Page(); else if (h === "final2") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
+  // 주소만으로 들어오면(해시 없음) 소개 화면 — 시안 목록은 #home
+  if (h === "intro" || h === "") introPage(); else if (h === "plan-r") revPage(); else if (h === "proof2") proof2Page(); else if (h === "proof3") proof3Page(); else if (h === "proof4") proof4Page(); else if (h === "final4" || h === "final") final4Page(); else if (h === "final3") final3Page(); else if (h === "final2") finalPage(); else if (h === "proof") proofPage(); else if (m) planPage(m[1]); else home();
   withProgress();
 }
 // 모든 페이지에 진행 상황 패널을 붙임(홈은 이미 있음). 노드를 옮겨 담아 각 페이지의 이벤트는 그대로 유지
