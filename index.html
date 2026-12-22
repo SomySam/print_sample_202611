@@ -180,6 +180,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .about .how h3{font-size:15px;font-weight:700}
 .about .how p{margin:2px 0 0;font-size:14px;color:var(--muted)}
 .about .btn{margin-top:20px}
+.about .plan-head a,.foot a{color:var(--fg);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.about .books{grid-template-columns:1fr}}
 .foot{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot .wrap{padding-block:20px 28px}
@@ -312,7 +313,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </header>
 <main class="wrap" id="app"></main>
-<footer class="foot"><div class="wrap"><p>이 프로젝트는 <b>디큐브커뮤니케이션</b>에서 진행합니다.</p></div></footer>
+<footer class="foot"><div class="wrap"><p>이 프로젝트는 <b><a href="https://cube.ai.kr/" target="_blank" rel="noopener">디큐브커뮤니케이션</a></b>에서 진행합니다.</p></div></footer>
 
 <script>
 // 이미지를 바꿔 올릴 때마다 IMG_V를 올리면 브라우저·CDN 캐시와 상관없이 새 이미지가 보임
@@ -1494,6 +1495,7 @@ function introPage() {
     <section class="plan-head">
       <h1>2025 대전광역시<br>결핵연보 · 감염병 감시연보</h1>
       <p>대전광역시의 2025년 결핵과 감염병 통계를 두 권의 연보로 만드는 프로젝트입니다. 정확한 수치를 읽기 쉬운 표와 그림으로 정리해 인쇄용 책으로 완성하는 것이 목표입니다.</p>
+      <p>진행: <a href="https://cube.ai.kr/" target="_blank" rel="noopener">디큐브커뮤니케이션</a></p>
     </section>
     <section>
       <h2>만드는 책</h2>
